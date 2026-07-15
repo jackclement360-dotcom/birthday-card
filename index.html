@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday ❤️</title>
+
+  <!--
+    ══════════════════════════════════════════════════════════════
+    A DIGITAL BIRTHDAY CARD
+    ──────────────────────────────────────────────────────────────
+    ✏️  TO EDIT ALL TEXT (messages, reasons, memories, the letter,
+        wishes, button labels) open:  js/config.js
+    🖼️  TO REPLACE THE FINAL PHOTO drop your image into:
+        assets/gift-photo.jpg  (keep the exact file name)
+    🎵  TO ENABLE BACKGROUND MUSIC see the <audio> tag near the
+        bottom of this file AND set ENABLE_MUSIC in js/config.js
+    ══════════════════════════════════════════════════════════════
+  -->
+
+  <!-- Google Fonts (falls back to elegant system fonts when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Soft floating particle background (drawn by js/script.js) -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Progress dots — shows how far through the card you are -->
+  <nav id="progress" aria-label="Card progress"></nav>
+
+  <!-- ════════════════ THE PAGES ════════════════
+       Each <section class="page"> is one "page" of the card.
+       Only one is visible at a time; js/script.js handles the
+       transitions and the browser back button (hash routing).
+       All the text inside is filled in from js/config.js.     -->
+  <main id="card">
+
+    <!-- LANDING — the envelope -->
+    <section class="page" id="page-landing" data-title="Welcome">
+      <div class="landing-inner">
+        <div class="envelope" id="envelope" aria-hidden="true">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter"><span>❤</span></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal">❤</div>
+        </div>
+        <h1 class="landing-title" data-config="landingTitle"></h1>
+        <button class="btn btn-gold" id="open-card-btn" data-config="landingButton"></button>
+      </div>
+    </section>
+
+    <!-- PAGE 1 — heartfelt message -->
+    <section class="page" id="page-message" data-title="A Message">
+      <div class="page-inner narrow">
+        <p class="eyebrow" data-config="messageEyebrow"></p>
+        <h2 class="script-heading" data-config="messageTitle"></h2>
+        <div class="fade-stack" id="message-body"></div>
+        <button class="btn btn-gold nav-next" data-config="messageButton"></button>
+      </div>
+    </section>
+
+    <!-- PAGE 2 — things I love about you -->
+    <section class="page" id="page-reasons" data-title="Things I Love About You">
+      <div class="page-inner">
+        <h2 class="script-heading" data-config="reasonsTitle"></h2>
+        <p class="subtitle" data-config="reasonsSubtitle"></p>
+        <ol class="reasons-list" id="reasons-list"></ol>
+        <div class="btn-row">
+          <button class="btn btn-soft" id="reveal-reason-btn" data-config="reasonsRevealButton"></button>
+          <button class="btn btn-gold nav-next is-hidden" id="reasons-continue-btn" data-config="reasonsButton"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 — a letter to you -->
+    <section class="page" id="page-letter" data-title="A Letter To You">
+      <div class="page-inner narrow">
+        <h2 class="script-heading" data-config="letterTitle"></h2>
+        <article class="letter-paper">
+          <div class="fade-stack" id="letter-body"></div>
+          <p class="letter-signoff" id="letter-signoff"></p>
+        </article>
+        <button class="btn btn-gold nav-next" data-config="letterButton"></button>
+      </div>
+    </section>
+
+    <!-- PAGE 4 — birthday wishes as floating cards -->
+    <section class="page" id="page-wishes" data-title="Birthday Wishes">
+      <div class="page-inner wide">
+        <h2 class="script-heading" data-config="wishesTitle"></h2>
+        <div class="wish-grid" id="wish-grid"></div>
+        <p class="teaser" data-config="wishesTeaser"></p>
+        <button class="btn btn-gold nav-next" data-config="wishesButton"></button>
+      </div>
+    </section>
+
+    <!-- PAGE 5 — the glowing gift (background darkens on this page) -->
+    <section class="page page-dark" id="page-surprise" data-title="A Surprise">
+      <div class="page-inner">
+        <div class="gift" aria-hidden="true">
+          <div class="gift-glow"></div>
+          <div class="gift-lid"><div class="gift-bow"></div></div>
+          <div class="gift-box"></div>
+        </div>
+        <p class="surprise-text" data-config="surpriseText"></p>
+        <button class="btn btn-gift nav-next" id="open-gift-btn" data-config="surpriseButton"></button>
+      </div>
+    </section>
+
+    <!-- FINAL PAGE — the photo -->
+    <section class="page" id="page-gift" data-title="Happy Birthday">
+      <div class="page-inner">
+        <div class="photo-frame">
+          <!-- 🖼️ REPLACE THIS PHOTO:
+               put your image at  assets/gift-photo.jpg
+               (same name, any normal size — it will be cropped
+               to fit elegantly). Nothing else needs to change. -->
+          <img id="gift-photo" src="assets/gift-photo.jpg" alt="A special photo for you" />
+        </div>
+        <h2 class="finale-heading" data-config="finalHeading"></h2>
+        <p class="finale-sub" data-config="finalSubtext"></p>
+        <button class="btn btn-soft" id="replay-btn" data-config="finalReplayButton"></button>
+      </div>
+    </section>
+
+  </main>
+
+  <!--
+    🎵 OPTIONAL BACKGROUND MUSIC (disabled by default)
+    ──────────────────────────────────────────────────
+    1. Put your music file at:  assets/music.mp3
+    2. Uncomment the <source> line below.
+    3. In js/config.js set  ENABLE_MUSIC: true
+    Music starts softly on the final page (browsers only allow
+    audio after the visitor has clicked something, which the
+    "Open Your Gift" button takes care of).
+  -->
+  <audio id="bg-music" loop preload="none">
+    <!-- <source src="assets/music.mp3" type="audio/mpeg" /> -->
+  </audio>
+
+  <!-- All editable text lives in config.js — edit that file! -->
+  <script src="js/config.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
